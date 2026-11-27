@@ -5,8 +5,99 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:MagicBookshelf"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
+        Title="MainWindow" 
+        Height="450" MinHeight="200"
+        Width="1000" MinWidth="1000"
+        >
+    <Window.Resources>
+        <DataTemplate x:Key="DescriptionColumnTemplate">
+            <TextBlock HorizontalAlignment="Stretch">
+                <TextBlock.Text>
+                    <Binding Path="Description"/>
+                </TextBlock.Text>
+            </TextBlock>
+        </DataTemplate>
+    </Window.Resources>
+    <DockPanel>
+        <Menu DockPanel.Dock="Top" Height="20" MinHeight="20">
+            <!--
+            <MenuItem Header="_File">
+                <MenuItem Header="A" Click=""></MenuItem>
+                <MenuItem Header="B" Click=""></MenuItem>
+                <MenuItem Header="C" Click=""></MenuItem>
+                <MenuItem Header="D" Click=""></MenuItem>
+                <MenuItem Header="E_xit" Click=""></MenuItem>
+            </MenuItem>
+            <MenuItem Header="_View">
+                <MenuItem Name="element_mnu_wrap" Header="_Wrap Text [Off]" Click="mnu_WrapText" IsCheckable="True" IsChecked="False"></MenuItem>
+            </MenuItem>
 
-    </Grid>
+            <MenuItem Header="_Help">
+                <MenuItem Header="_About" Click="mnu_about"></MenuItem>
+            </MenuItem>
+            -->
+        </Menu>
+        <Border BorderBrush="Black" BorderThickness="1" Margin="0" Padding="1" MinWidth="150" MaxWidth="350" HorizontalAlignment="Left" DockPanel.Dock="Left">
+            <TextBlock>Hello</TextBlock>
+        </Border>
+        <StatusBar DockPanel.Dock="Bottom" MinHeight="20" Background="LightGray" >
+            
+        </StatusBar>
+
+        <!--Listview tutorial from https://learn.microsoft.com/en-us/dotnet/desktop/wpf/controls/listview-->
+        <ListView x:Name="bookshelfListView"
+                  HorizontalContentAlignment="Stretch" HorizontalAlignment="Stretch"
+                  SizeChanged="BookshelfListView_SizeChanged"
+            >
+            <ListView.View>
+                <GridView AllowsColumnReorder="False" ColumnHeaderToolTip="Shelf of books">
+
+
+                    <GridViewColumn DisplayMemberBinding="{Binding Path=ISBN}"
+                                    Width="100"       
+                                    >
+                        <GridViewColumnHeader IsHitTestVisible="False">
+                            ISBN-13/10
+                        </GridViewColumnHeader>
+                    </GridViewColumn>
+
+                    <GridViewColumn DisplayMemberBinding="{Binding Path=Title}"
+                                    Width="275"
+                                    >
+                        <GridViewColumnHeader IsHitTestVisible="False">Title
+                            <GridViewColumnHeader.ContextMenu>
+                                <ContextMenu Name="foo">
+                                    <MenuItem Header="Ascending" />
+                                    <MenuItem Header="Descending" />
+                                </ContextMenu>
+                            </GridViewColumnHeader.ContextMenu>
+                        </GridViewColumnHeader>
+                    </GridViewColumn>
+
+                    <GridViewColumn DisplayMemberBinding="{Binding Path=Author}" 
+                                    Width="250"
+                                    >
+                        <GridViewColumnHeader IsHitTestVisible="False">Author(s)
+                            <GridViewColumnHeader.ContextMenu>
+                                <ContextMenu Name="foo1">
+                                    <MenuItem Header="Ascending" />
+                                    <MenuItem Header="Descending" />
+                                </ContextMenu>
+                            </GridViewColumnHeader.ContextMenu>
+                        </GridViewColumnHeader>
+                    </GridViewColumn>
+
+                    <GridViewColumn x:Name="descriptionColumn"
+                                    CellTemplate="{StaticResource DescriptionColumnTemplate}">
+                        <GridViewColumnHeader IsHitTestVisible="False">
+                            Description
+                        </GridViewColumnHeader>
+                    </GridViewColumn>
+                </GridView>
+            </ListView.View>
+        </ListView>
+        
+        
+        
+    </DockPanel>
 </Window>
