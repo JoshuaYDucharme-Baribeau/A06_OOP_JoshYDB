@@ -15,6 +15,7 @@ namespace MagicBookshelf
         public string _title = string.Empty;
         
         public ObservableCollection<string> _authors = [];
+        public string _authorsDisplay = string.Empty;
 
         public string _description = string.Empty;
 
@@ -35,6 +36,13 @@ namespace MagicBookshelf
         {
             get { return _authors; }
         }
+
+        //this property returns a string version of the collection of authors
+        public string AuthorsDisplay
+        {
+            get { return string.Join(", ", this.Authors); }
+        }
+
 
         public string Description
         {

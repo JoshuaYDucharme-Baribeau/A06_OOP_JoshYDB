@@ -94,7 +94,7 @@
                         </GridViewColumnHeader>
                     </GridViewColumn>
 
-                    <GridViewColumn DisplayMemberBinding="{Binding Path=Authors}" 
+                    <GridViewColumn DisplayMemberBinding="{Binding Path=AuthorsDisplay}" 
                                     Width="250"
                                     >
                         <GridViewColumnHeader IsHitTestVisible="False">Author(s)
