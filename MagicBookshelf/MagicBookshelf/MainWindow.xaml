@@ -11,7 +11,7 @@
         >
     <Window.Resources>
         <DataTemplate x:Key="DescriptionColumnTemplate">
-            <TextBlock HorizontalAlignment="Stretch">
+            <TextBlock HorizontalAlignment="Stretch" TextWrapping="Wrap">
                 <TextBlock.Text>
                     <Binding Path="Description"/>
                 </TextBlock.Text>
@@ -49,9 +49,11 @@
                         <RowDefinition Height="1*"></RowDefinition>
                         <RowDefinition Height="1*"></RowDefinition>
                     </Grid.RowDefinitions>
-                    <ListView Grid.Row="1" Margin="0, 10, 0, 0">
-                        <!--Add shelves dynamically based on the save file-->
-                        <Button  Height="50" Content="Shelf A"/>
+                    <ListView ItemsSource="{Binding Shelves}"
+                              SelectedItem="{Binding ActiveShelf}"
+                              DisplayMemberPath="Name"
+                              Grid.Row="1" Margin="0, 10, 0, 0">
+                        <!--Add shelves dynamically based on the binding to the MainViewModel-->
                     </ListView>
                 </Grid>
                 
@@ -63,10 +65,10 @@
         </StatusBar>
 
         <!--Listview tutorial from https://learn.microsoft.com/en-us/dotnet/desktop/wpf/controls/listview-->
-        <ListView x:Name="bookshelfListView"
+        <ListView ItemsSource="{Binding ActiveShelf.Books}"
+                  x:Name="bookshelfListView"
                   HorizontalContentAlignment="Stretch" HorizontalAlignment="Stretch"
-                  SizeChanged="BookshelfListView_SizeChanged"
-            >
+                  SizeChanged="BookshelfListView_SizeChanged">
             <ListView.View>
                 <GridView AllowsColumnReorder="False" ColumnHeaderToolTip="Shelf of books">
 
@@ -92,7 +94,7 @@
                         </GridViewColumnHeader>
                     </GridViewColumn>
 
-                    <GridViewColumn DisplayMemberBinding="{Binding Path=Author}" 
+                    <GridViewColumn DisplayMemberBinding="{Binding Path=Authors}" 
                                     Width="250"
                                     >
                         <GridViewColumnHeader IsHitTestVisible="False">Author(s)

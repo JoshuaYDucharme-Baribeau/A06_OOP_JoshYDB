@@ -18,5 +18,29 @@ namespace MagicBookshelf
 
         public string _description = string.Empty;
 
+
+        public string ISBN 
+        {
+            get { return _isbn; }
+            set { _isbn = value; } 
+        }
+
+        public string Title
+        {
+            get { return _title; }
+            set { _title = value; }
+        }
+
+        public ObservableCollection<string> Authors
+        {
+            get { return _authors; }
+        }
+
+        public string Description
+        {
+            get { return _description; }
+            set { _description = value; }
+        }
+
     }
 }

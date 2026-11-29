@@ -12,7 +12,7 @@ namespace MagicBookshelf
         public string _name = string.Empty;
 
         //initialize the collection of books as empty for avoiding nullable variables
-        public ObservableCollection<Book> _bookRepository = [];
+        public ObservableCollection<Book> _books = [];
 
         public string Name
         {
@@ -21,9 +21,9 @@ namespace MagicBookshelf
         }
 
         //make readable but not settable publicly
-        public ObservableCollection<Book> BookRepository
+        public ObservableCollection<Book> Books
         {
-            get { return _bookRepository; }
+            get { return _books; }
         }
     }
 }

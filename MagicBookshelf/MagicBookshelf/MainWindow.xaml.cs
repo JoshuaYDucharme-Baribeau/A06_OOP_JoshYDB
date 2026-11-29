@@ -28,8 +28,8 @@ namespace MagicBookshelf
         {
             InitializeComponent();
 
-            //instantiate the control centre
-            ControlCentre highCommand = new ControlCentre();
+            //create a datacontext for the binding.
+            DataContext = new MainViewModel();
 
         }
 
