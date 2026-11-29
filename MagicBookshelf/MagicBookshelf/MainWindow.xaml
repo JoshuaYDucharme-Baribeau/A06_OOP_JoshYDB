@@ -10,6 +10,7 @@
         Width="1000" MinWidth="1000"
         >
     <Window.Resources>
+        <!--datatemplate for the description column-->
         <DataTemplate x:Key="DescriptionColumnTemplate">
             <TextBlock HorizontalAlignment="Stretch" TextWrapping="Wrap">
                 <TextBlock.Text>
@@ -17,7 +18,37 @@
                 </TextBlock.Text>
             </TextBlock>
         </DataTemplate>
+        
+        <!--Datatemplate for Title column-->
+        <DataTemplate x:Key="TitleColumnTemplate">
+            <TextBlock HorizontalAlignment="Stretch" TextWrapping="Wrap">
+                <TextBlock.Text>
+                    <Binding Path="Title"/>
+                </TextBlock.Text>
+            </TextBlock>
+        </DataTemplate>
+        
+        <!--Datatemplate for ISBN column-->
+        <DataTemplate x:Key="ISBNColumnTemplate">
+            <TextBlock HorizontalAlignment="Stretch" TextWrapping="Wrap">
+                <TextBlock.Text>
+                    <Binding Path="ISBN"/>
+                </TextBlock.Text>
+            </TextBlock>
+        </DataTemplate>
+        
+        <!--Datatemplate for Authors column-->
+        <DataTemplate x:Key="AuthorsColumnTemplate">
+            <TextBlock HorizontalAlignment="Stretch" TextWrapping="Wrap">
+                <TextBlock.Text>
+                    <Binding Path="AuthorsDisplay"/>
+                </TextBlock.Text>
+            </TextBlock>
+        </DataTemplate>
+
     </Window.Resources>
+    
+    
     <DockPanel>
         <Menu DockPanel.Dock="Top" Height="20" MinHeight="20">
             <!--
@@ -73,18 +104,16 @@
                 <GridView AllowsColumnReorder="False" ColumnHeaderToolTip="Shelf of books">
 
 
-                    <GridViewColumn DisplayMemberBinding="{Binding Path=ISBN}"
+                    <GridViewColumn CellTemplate="{StaticResource ISBNColumnTemplate}"
                                     Width="100"       
                                     >
-                        <GridViewColumnHeader IsHitTestVisible="False">
-                            ISBN-13/10
-                        </GridViewColumnHeader>
+                        <GridViewColumnHeader IsHitTestVisible="False"></GridViewColumnHeader>
                     </GridViewColumn>
 
-                    <GridViewColumn DisplayMemberBinding="{Binding Path=Title}"
+                    <GridViewColumn CellTemplate="{StaticResource TitleColumnTemplate}"
                                     Width="275"
                                     >
-                        <GridViewColumnHeader IsHitTestVisible="False">Title
+                        <GridViewColumnHeader IsHitTestVisible="False">
                             <GridViewColumnHeader.ContextMenu>
                                 <ContextMenu Name="foo">
                                     <MenuItem Header="Ascending" />
@@ -94,10 +123,10 @@
                         </GridViewColumnHeader>
                     </GridViewColumn>
 
-                    <GridViewColumn DisplayMemberBinding="{Binding Path=AuthorsDisplay}" 
+                    <GridViewColumn CellTemplate="{StaticResource AuthorsColumnTemplate}"
                                     Width="250"
                                     >
-                        <GridViewColumnHeader IsHitTestVisible="False">Author(s)
+                        <GridViewColumnHeader IsHitTestVisible="False">
                             <GridViewColumnHeader.ContextMenu>
                                 <ContextMenu Name="foo1">
                                     <MenuItem Header="Ascending" />

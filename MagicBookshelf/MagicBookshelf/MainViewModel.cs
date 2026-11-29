@@ -48,7 +48,7 @@ namespace MagicBookshelf
                Book bookTwo = new Book
             {
                 ISBN = "9780143139379",
-                Title = "The Odyssey",
+                Title = "The OdysseyThe OdysseyThe OdysseyThe OdysseyThe OdysseyThe OdysseyThe OdysseyThe OdysseyThe OdysseyThe OdysseyThe OdysseyThe OdysseyThe OdysseyThe OdysseyThe OdysseyThe OdysseyThe OdysseyThe OdysseyThe OdysseyThe OdysseyThe OdysseyThe OdysseyThe OdysseyThe OdysseyThe OdysseyThe OdysseyThe OdysseyThe Odyssey",
                 
                 Description = "Sing to me of the man, Muse, the man of twists and turns driven time and again off course," +
                 " once he had plundered the hallowed heights of Troy. Many cities of men he saw and learned their" +
