@@ -6,7 +6,7 @@ using System.Text;
 namespace MagicBookshelf
 {
     //Model class for a shelf (a collection of books)
-    internal class Shelf
+    public class Shelf
     {
         //initialize the strings as empty for avoiding nullable variables
         public string _name = string.Empty;
