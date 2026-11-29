@@ -49,7 +49,7 @@ namespace MagicBookshelf
             return aShelf;
         }
 
-        public Shelf SaveShelf(string path, Shelf aShelf)
+        public void SaveShelf(string path, Shelf aShelf)
         {
             //will need to have an outter catch to handle exceptions
             try
@@ -68,7 +68,7 @@ namespace MagicBookshelf
             }
 
 
-            return aShelf;
+            return;
         }
     }
 }
