@@ -52,6 +52,22 @@ namespace MagicBookshelf
             //open window to add a book to the active shelf
             //  NB this window will have its own viewcode
 
+            if (DataContext is MainViewModel mainViewModel)
+            {
+                //add a temporary book for testing
+                Book aBook = new Book
+                {
+                    ISBN = "TEST-ISBN",
+                    Title = "TEST TITLE",
+                    Description= "Test Description for testing"
+                };
+                aBook.Authors.Add("Morgan Smith");
+
+                mainViewModel.AddBook(aBook);
+
+            }
+
+            return;
 
         }
 
