@@ -19,6 +19,10 @@ namespace MagicBookshelf
     /// Interaction logic for MainWindow.xaml
     /// </summary>
 
+    //NOTE FOR AUTHOR: Saving the shelves as JSONs is really simple since
+    //it is almost the same format as adding an item to a collection.
+        //Additionally it is built into .NET
+
     //This class is known as a "View code-behind" class, and contains code
     //  specific to the view (MainWindow.xaml) but not for the view-model
     public partial class MainWindow : Window
