@@ -94,56 +94,56 @@ namespace MagicBookshelf
 
         //methods
 
-        //manually open a Shelf file (could be from a different user or a backup)
-        void OpenExistingShelf()
-        {
-            Microsoft.Win32.OpenFileDialog openFileDialogWindow = new Microsoft.Win32.OpenFileDialog();
+        ////manually open a Shelf file (could be from a different user or a backup)
+        //void OpenExistingShelf()
+        //{
+        //    Microsoft.Win32.OpenFileDialog openFileDialogWindow = new Microsoft.Win32.OpenFileDialog();
 
-            //add filters so the dialogue box only shows [] files and default's the extension to []
-            //openFileDialogWindow.Filter = "Text Files (*.txt)|*.txt";
+        //    //add filters so the dialogue box only shows [] files and default's the extension to []
+        //    //openFileDialogWindow.Filter = "Text Files (*.txt)|*.txt";
 
 
-            if (openFileDialogWindow.ShowDialog() == true)
-            {
-                string shelfToLoad = openFileDialogWindow.FileName;
+        //    if (openFileDialogWindow.ShowDialog() == true)
+        //    {
+        //        string shelfToLoad = openFileDialogWindow.FileName;
 
-                //determine that the file is of a valid type
-                //  if valid file is shelf
+        //        //determine that the file is of a valid type
+        //        //  if valid file is shelf
 
-                if (shelfToLoad.EndsWith(".mbs"))
-                {
-                    //get the .exe directory (https://stackoverflow.com/questions/1356427/file-exists-in-wpf)
-                    string directoryPath = Path.GetDirectoryName(Assembly.GetEntryAssembly().Location);
-                    string configPath = Path.Combine(directoryPath, "magicbookshelf.mbc");
+        //        if (shelfToLoad.EndsWith(".mbs"))
+        //        {
+        //            //get the .exe directory (https://stackoverflow.com/questions/1356427/file-exists-in-wpf)
+        //            string directoryPath = Path.GetDirectoryName(Assembly.GetEntryAssembly().Location);
+        //            string configPath = Path.Combine(directoryPath, "magicbookshelf.mbc");
 
-                    if (configPath == null || System.IO.File.Exists(configPath))
-                    {
-                        //create a config file if one doesn't exist in the exe directory
-                        this.FileIOHandler.CreateConfig();
-                    }
+        //            if (configPath == null || System.IO.File.Exists(configPath))
+        //            {
+        //                //create a config file if one doesn't exist in the exe directory
+        //                this.FileIOHandler.CreateConfig();
+        //            }
 
-                    if (configPath != null && System.IO.File.Exists(configPath))
-                    {
-                        //load the contents of the shelf into an instance of shelf
-                        this.FileIOHandler.LoadShelf(shelfToLoad);
-                        //update the configurator to store the shelf
-                        this.FileIOHandler.UpdateConfig();
-                    }
+        //            if (configPath != null && System.IO.File.Exists(configPath))
+        //            {
+        //                //load the contents of the shelf into an instance of shelf
+        //                this.FileIOHandler.LoadShelf(shelfToLoad);
+        //                //update the configurator to store the shelf
+        //                this.FileIOHandler.UpdateConfig();
+        //            }
 
-                }
-                //else invalid shelf file
-                else
-                {
-                    //display error message box
-                }
+        //        }
+        //        //else invalid shelf file
+        //        else
+        //        {
+        //            //display error message box
+        //        }
 
-            }
-            //else
-            //{
-            //    //do nothing since operation was cancelled
-            //}
-            return;
-        }
+        //    }
+        //    //else
+        //    //{
+        //    //    //do nothing since operation was cancelled
+        //    //}
+        //    return;
+        //}
 
 
     }

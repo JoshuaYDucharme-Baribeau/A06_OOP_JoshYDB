@@ -63,8 +63,6 @@ namespace MagicBookshelf
                 
                 JsonSerializer.Serialize<Configurator>(fs, aConfigurator, configSerializerOptions);
 
-                aConfigurator.ConfigurationPath = path;
-
                 fs.Close();
 
             }
