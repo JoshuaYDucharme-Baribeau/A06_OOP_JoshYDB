@@ -1,7 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Reflection;
 using System.Text;
+
+using System.IO;
 
 namespace MagicBookshelf
 {
@@ -33,19 +36,23 @@ namespace MagicBookshelf
         {
 
             //instantiate a shelfBuider object
-
             shelfBuilder = new ShelfBuilder();
 
 
-            //creating an initial default shelf and book for developping and testing
+            //get the application directory as a default shelf path
+            string directoryPath = System.IO.Path.GetDirectoryName(Assembly.GetEntryAssembly().Location);
 
+
+            //creating an initial default shelf and books for developping and testing
             Shelf shelf = new Shelf
             {
-                Name = "Test Shelf"
+                Name = "Default Shelf",
+                FilePath = Path.Combine(directoryPath, "default-shelf.json")
             };
             Shelf shelf1 = new Shelf
             {
-                Name = "Second Shelf"
+                Name = "Second Shelf",
+                FilePath = Path.Combine(directoryPath, "second-shelf.json")
             };
 
             Book bookOne = new Book
@@ -87,8 +94,12 @@ namespace MagicBookshelf
             {
                 ActiveShelf.Books.Add(book);
 
-                //autosaving happens when a book is added
-                shelfBuilder.SaveShelf(ActiveShelf.FilePath, ActiveShelf);
+                if(!string.IsNullOrWhiteSpace(ActiveShelf.FilePath))
+                {
+                    //autosaving happens when a book is added
+                    shelfBuilder.SaveShelf(ActiveShelf.FilePath, ActiveShelf);
+                
+                }
             }
             return;
         }
@@ -103,11 +114,15 @@ namespace MagicBookshelf
             {
                 result = ActiveShelf.Books.Remove(book);
                 //autosave the deletion if it was successful and confirmed
-                if(result)
+                if (result)
                 {
-                    shelfBuilder.SaveShelf(ActiveShelf.FilePath, ActiveShelf);
-                }
+                    //make sure path isn't null
+                    if (!string.IsNullOrWhiteSpace(ActiveShelf.FilePath))
+                    {
+                        shelfBuilder.SaveShelf(ActiveShelf.FilePath, ActiveShelf);
 
+                    }
+                }
             }
             return result;
         }

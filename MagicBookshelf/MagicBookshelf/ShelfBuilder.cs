@@ -27,26 +27,33 @@ namespace MagicBookshelf
 
         public Shelf LoadShelf(string path)
         {
-            Shelf? aShelf;
-
-            try
+            Shelf? aShelf = null;
+            if(!string.IsNullOrWhiteSpace(path))
             {
-                //open the file stream
-                FileStream fs = File.OpenRead(path);
 
-                aShelf =
-                    JsonSerializer.Deserialize<Shelf>(fs, shelfSerializerOptions);
+                try
+                {
+                    //open the file stream
+                    FileStream fs = File.OpenRead(path);
 
-                fs.Close();
+                    aShelf =
+                        JsonSerializer.Deserialize<Shelf>(fs, shelfSerializerOptions);
 
+                    //set the shelf we are loading's FilePath property to the path we are loading it from
+
+                    aShelf.FilePath = Path.GetFullPath(path);
+                    
+                    fs.Close();
+
+                }
+                catch
+                {
+                    throw;
+                }
             }
-            catch
-            {
-                throw;
-            }
-
-
+            
             return aShelf;
+
         }
 
         public void SaveShelf(string path, Shelf aShelf)
@@ -54,12 +61,26 @@ namespace MagicBookshelf
             //will need to have an outter catch to handle exceptions
             try
             {
-                //open the file stream
-                FileStream fs = File.Create(path);
+                if(!string.IsNullOrWhiteSpace(path))
+                {
+                    //get the full path to be more explicit
+                    string fullPath = Path.GetFullPath(path);
+                    //get the directory of the full path (the location of where to save as opposed to the file where to save
+                    string? directory = Path.GetDirectoryName(fullPath);
 
-                JsonSerializer.Serialize<Shelf>(fs, aShelf, shelfSerializerOptions);
+                    //make a directoru for the shelves in the bin
+                    if(directory != null)
+                    {
+                        Directory.CreateDirectory(directory);
+                    }
 
-                fs.Close();
+                    //open the file stream
+                    FileStream fs = File.Create(fullPath);
+
+                    JsonSerializer.Serialize<Shelf>(fs, aShelf, shelfSerializerOptions);
+
+                    fs.Close();
+                }
 
             }
             catch
