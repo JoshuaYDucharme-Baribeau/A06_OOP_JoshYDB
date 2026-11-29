@@ -1,0 +1,84 @@
+﻿<Window x:Class="MagicBookshelf.BookEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:MagicBookshelf"
+        mc:Ignorable="d"
+        Title="Book Details" MinHeight="450" MinWidth="600">
+    
+    
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="1*"></ColumnDefinition>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="2*"></RowDefinition>
+            <RowDefinition Height="6*"></RowDefinition>
+            <RowDefinition Height="2*"></RowDefinition>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0"
+                   HorizontalAlignment="Center"
+                   VerticalAlignment="Center"
+                   FontSize="24"
+                   >
+            Enter Book Details
+        </TextBlock>
+
+        <Grid Grid.Row="1" Margin="30, 15">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1*"></ColumnDefinition>
+                <ColumnDefinition Width="6*"></ColumnDefinition>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="2*"></RowDefinition>
+                <RowDefinition Height="2*"></RowDefinition>
+                <RowDefinition Height="2*"></RowDefinition>
+                <RowDefinition Height="4*"></RowDefinition>
+            </Grid.RowDefinitions>
+            
+            <!--labels column-->
+            <Label Grid.Column="0" Grid.Row="0" HorizontalAlignment="Right" VerticalAlignment="Center">Title:</Label>
+            <Label Grid.Column="0" Grid.Row="1" HorizontalAlignment="Right" VerticalAlignment="Center">ISBN10/13:</Label>
+            <Label Grid.Column="0" Grid.Row="2" HorizontalAlignment="Right" VerticalAlignment="Center">Authors:</Label>
+            <Label Grid.Column="0" Grid.Row="3" HorizontalAlignment="Right" VerticalAlignment="Top">Description:</Label>
+            
+            <!--input areas column-->
+            <TextBox Grid.Column="1" Grid.Row="0"
+                     HorizontalAlignment="Stretch" VerticalAlignment="stretch"
+                     Margin="10, 10"
+                     Text="{Binding ANewBook.Title, UpdateSourceTrigger=PropertyChanged}"
+                     ></TextBox>
+            <TextBox Grid.Column="1" Grid.Row="1"
+                     HorizontalAlignment="Stretch" VerticalAlignment="stretch"
+                     Margin="10, 10"
+                     Text="{Binding ANewBook.ISBN, UpdateSourceTrigger=PropertyChanged}"
+                     ></TextBox>
+            <TextBox Grid.Column="1" Grid.Row="2"
+                     HorizontalAlignment="Stretch" VerticalAlignment="stretch"
+                     Margin="10, 10"
+                     Text="{Binding AuthorsInput, UpdateSourceTrigger=PropertyChanged}"
+                     ></TextBox>
+            <TextBox Grid.Column="1" Grid.Row="3"
+                     HorizontalAlignment="Stretch" VerticalAlignment="stretch"
+                     Margin="10, 10"
+                     TextWrapping="Wrap"
+                     AcceptsReturn="True"
+                     Text="{Binding ANewBook.Description, UpdateSourceTrigger=PropertyChanged}"
+                     ></TextBox>
+
+        </Grid>
+        <StackPanel Grid.Row="2"
+                    Orientation="Horizontal"
+                   HorizontalAlignment="Right"
+                   VerticalAlignment="Center"
+                   >
+            <Button Click="Cancel_BookDetailsBtn"  Content="Cancel" Margin="30,30,0,30"/>
+            <Button Click="GenerateBook_ConfirmBookDetailsBtn" Content="Confirm" Margin="30,30,30,30"/>
+        </StackPanel>
+        
+    </Grid>
+
+
+</Window>

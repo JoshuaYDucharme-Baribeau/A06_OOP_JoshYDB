@@ -18,10 +18,12 @@ namespace MagicBookshelf
     /// <summary>
     /// Interaction logic for MainWindow.xaml
     /// </summary>
+    //panel tutorials: https://wpf-tutorial.com/panels/introduction-to-wpf-panels/
+
 
     //NOTE FOR AUTHOR: Saving the shelves as JSONs is really simple since
     //it is almost the same format as adding an item to a collection.
-        //Additionally it is built into .NET
+    //Additionally it is built into .NET
 
     //This class is known as a "View code-behind" class, and contains code
     //  specific to the view (MainWindow.xaml) but not for the view-model
@@ -54,19 +56,26 @@ namespace MagicBookshelf
 
             if (DataContext is MainViewModel mainViewModel)
             {
-                //add a temporary book for testing
-                Book aBook = new Book
-                {
-                    ISBN = "TEST-ISBN",
-                    Title = "TEST TITLE",
-                    Description= "Test Description for testing"
-                };
-                aBook.Authors.Add("Morgan Smith");
+                bool? result;
 
-                mainViewModel.AddBook(aBook);
+                BookEditWindow addBookWindow = new BookEditWindow();
+                //this makes sure that the MainWindow.xaml.cs is the
+                //  class responsible for reading the output of the BookEditWindow
+                addBookWindow.Owner = this;
+
+
+                //actually open the window to add a book
+                result = addBookWindow.ShowDialog();
+
+                //if the editedproperty is a book and the user confirmed, create aNewBook as an object
+                if(result == true && addBookWindow.EditedBook is Book aNewBook)
+                {
+                    //and finally add the book finally 
+                    mainViewModel.AddBook(aNewBook);
+                }
 
             }
-
+            
             return;
 
         }
