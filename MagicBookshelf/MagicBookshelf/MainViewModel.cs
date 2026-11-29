@@ -8,6 +8,8 @@ namespace MagicBookshelf
     //the viewmodel for specifically the MainWindow
     class MainViewModel
     {
+        private readonly ShelfBuilder shelfBuilder;
+
         public ObservableCollection<Shelf> _shelves = [];
 
         public Shelf? _activeShelf;
@@ -29,6 +31,12 @@ namespace MagicBookshelf
 
         public MainViewModel()
         {
+
+            //instantiate a shelfBuider object
+
+            shelfBuilder = new ShelfBuilder();
+
+
             //creating an initial default shelf and book for developping and testing
 
             Shelf shelf = new Shelf
@@ -52,8 +60,7 @@ namespace MagicBookshelf
                Book bookTwo = new Book
             {
                 ISBN = "9780143139379",
-                Title = "The OdysseyThe OdysseyThe OdysseyThe OdysseyThe OdysseyThe OdysseyThe OdysseyThe OdysseyThe OdysseyThe OdysseyThe OdysseyThe OdysseyThe OdysseyThe OdysseyThe OdysseyThe OdysseyThe OdysseyThe OdysseyThe OdysseyThe OdysseyThe OdysseyThe OdysseyThe OdysseyThe OdysseyThe OdysseyThe OdysseyThe OdysseyThe Odyssey",
-                
+                Title = "The Odyssey",
                 Description = "Sing to me of the man, Muse, the man of twists and turns driven time and again off course," +
                 " once he had plundered the hallowed heights of Troy. Many cities of men he saw and learned their" +
                 " minds, many pains he suffered, heartsick on the open sea,fighting to save his life and bring his" +
@@ -79,10 +86,12 @@ namespace MagicBookshelf
             if(ActiveShelf != null)
             {
                 ActiveShelf.Books.Add(book);
+
+                //autosaving happens when a book is added
+                shelfBuilder.SaveShelf(ActiveShelf.FilePath, ActiveShelf);
             }
             return;
         }
-
         public bool RemoveBook(Book book)
         {
             bool result;
@@ -93,6 +102,12 @@ namespace MagicBookshelf
             else
             {
                 result = ActiveShelf.Books.Remove(book);
+                //autosave the deletion if it was successful and confirmed
+                if(result)
+                {
+                    shelfBuilder.SaveShelf(ActiveShelf.FilePath, ActiveShelf);
+                }
+
             }
             return result;
         }

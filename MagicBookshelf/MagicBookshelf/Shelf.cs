@@ -11,6 +11,8 @@ namespace MagicBookshelf
         //initialize the strings as empty for avoiding nullable variables
         public string _name = string.Empty;
 
+        public string _filePath = string.Empty;
+
         //initialize the collection of books as empty for avoiding nullable variables
         public ObservableCollection<Book> _books = [];
 
@@ -19,6 +21,13 @@ namespace MagicBookshelf
             get {  return _name; }
             set { _name = value; }
         }
+
+        public string FilePath
+        {
+            get { return _filePath; }
+            set { _filePath = value; }
+        }
+
 
         //make readable but not settable publicly
         public ObservableCollection<Book> Books
