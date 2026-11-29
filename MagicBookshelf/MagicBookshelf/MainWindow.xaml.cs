@@ -47,6 +47,42 @@ namespace MagicBookshelf
             descriptionColumn.Width = Math.Max(0, bookshelfListView.ActualWidth - fixedColumnWidth - SystemParameters.VerticalScrollBarWidth);
         }
 
+        private void BookShelf_AddBookBtn(object sender, RoutedEventArgs e)
+        {
+            //open window to add a book to the active shelf
+            //  NB this window will have its own viewcode
+
+
+        }
+
+        private void RemoveBook_DelBtn(object sender, RoutedEventArgs e)
+        {
+
+            //verify that the sender is a button, the button's data context is a book and the mainwindow's datacontext is the mainViewModel
+            // if one of these isn't true, we won't have the info needed to delete the right book from the right shelf
+            if (sender is Button button && button.DataContext is Book book && DataContext is MainViewModel mainViewModel)
+            {
+
+                //open confirm deletion dialog box
+                MessageBoxResult result = MessageBox.Show(
+                    $"Remove \"{book.Title}\" from you shelf \'{mainViewModel.ActiveShelf}\'?", 
+                    "Remove book",
+                    MessageBoxButton.YesNo,
+                    MessageBoxImage.Exclamation
+                    );
+
+                //  if confirmed, use the MainViewModel to delete the book from the shelf
+                if( result == MessageBoxResult.Yes )
+                {
+                    //note that the viewmodel knows what book and shelf are selected through the DataContext
+                    mainViewModel.RemoveBook(book);
+                }
+
+            }
+
+            return;
+
+        }
 
 
     }

@@ -6,8 +6,8 @@
         xmlns:local="clr-namespace:MagicBookshelf"
         mc:Ignorable="d"
         Title="MainWindow" 
-        Height="450" MinHeight="200"
-        Width="1000" MinWidth="1000"
+        Height="720" MinHeight="400"
+        Width="1080" MinWidth="1000"
         >
     <Window.Resources>
         <!--datatemplate for the description column-->
@@ -35,6 +35,13 @@
                     <Binding Path="ISBN"/>
                 </TextBlock.Text>
             </TextBlock>
+        </DataTemplate>
+        
+        <!--Datatemplate for the remove button column-->
+        <DataTemplate x:Key="RmvColumnTemplate">
+            <Button Content="DEL"
+                    VerticalContentAlignment="Center" HorizontalContentAlignment="Center"
+                    Click="RemoveBook_DelBtn"></Button>
         </DataTemplate>
         
         <!--Datatemplate for Authors column-->
@@ -69,9 +76,43 @@
             -->
         </Menu>
         
-        <Border BorderBrush="Black" BorderThickness="1" Margin="0" Padding="1" MinWidth="150" MaxWidth="350" HorizontalAlignment="Left" DockPanel.Dock="Left">
+        <Border BorderBrush="Black" BorderThickness="1" Margin="0" Padding="1" MinWidth="200" MaxWidth="350" HorizontalAlignment="Left" DockPanel.Dock="Left">
             <StackPanel>
-                <StatusBar DockPanel.Dock="Top" MinHeight="30" Background="LightGray">Status Bar Content</StatusBar>
+                <StatusBar ItemsSource="{Binding MainViewModel}"
+                           DockPanel.Dock="Top" MinHeight="30" Background="LightGray"
+                           >
+                    <Grid HorizontalAlignment="Center" Width="200">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1*"></ColumnDefinition>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="1*"></RowDefinition>
+                            <RowDefinition Height="4*"></RowDefinition>
+                            <RowDefinition Height="1*"></RowDefinition>
+                        </Grid.RowDefinitions>
+                        
+                        <TextBlock Text="{Binding ActiveShelf.Name}"
+                                   Grid.Row="0"
+                                   HorizontalAlignment="Center">
+                        
+                        </TextBlock>
+                        <Button 
+                            Name="AddBookBtn"
+                            Click="BookShelf_AddBookBtn"
+                            Grid.Row="1"
+                            Height="40" Width="80"
+                            Margin="20"
+                            HorizontalContentAlignment="Center"
+                            Content="Add to shelf"/>
+                        
+                        <TextBlock Text="{Binding ActiveShelf.Books.Count, StringFormat='Books in this Shelf: {0}'}"
+                                   Grid.Row="2"
+                                   HorizontalAlignment="Center">
+                        
+                        </TextBlock>
+                    </Grid>
+
+                </StatusBar>
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="1*"></ColumnDefinition>
@@ -87,8 +128,6 @@
                         <!--Add shelves dynamically based on the binding to the MainViewModel-->
                     </ListView>
                 </Grid>
-                
-                <Button Height="50" HorizontalAlignment="Center" VerticalAlignment="Center" Content="Add A Book"/>
             </StackPanel>
         </Border>
         <StatusBar DockPanel.Dock="Bottom" MinHeight="20" Background="LightGray" >
@@ -104,16 +143,23 @@
                 <GridView AllowsColumnReorder="False" ColumnHeaderToolTip="Shelf of books">
 
 
+                    <GridViewColumn CellTemplate="{StaticResource RmvColumnTemplate}"
+                                    Width="50"       
+                                    >
+                        <GridViewColumnHeader IsHitTestVisible="False"></GridViewColumnHeader>
+                    </GridViewColumn>
+                    
                     <GridViewColumn CellTemplate="{StaticResource ISBNColumnTemplate}"
                                     Width="100"       
                                     >
-                        <GridViewColumnHeader IsHitTestVisible="False"></GridViewColumnHeader>
+                        <GridViewColumnHeader IsHitTestVisible="False">ISBN10/13</GridViewColumnHeader>
                     </GridViewColumn>
 
                     <GridViewColumn CellTemplate="{StaticResource TitleColumnTemplate}"
                                     Width="275"
                                     >
                         <GridViewColumnHeader IsHitTestVisible="False">
+                            Title
                             <GridViewColumnHeader.ContextMenu>
                                 <ContextMenu Name="foo">
                                     <MenuItem Header="Ascending" />
@@ -127,6 +173,7 @@
                                     Width="250"
                                     >
                         <GridViewColumnHeader IsHitTestVisible="False">
+                            Author(s)
                             <GridViewColumnHeader.ContextMenu>
                                 <ContextMenu Name="foo1">
                                     <MenuItem Header="Ascending" />

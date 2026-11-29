@@ -35,6 +35,10 @@ namespace MagicBookshelf
             {
                 Name = "Test Shelf"
             };
+            Shelf shelf1 = new Shelf
+            {
+                Name = "Second Shelf"
+            };
 
             Book bookOne = new Book
             {
@@ -63,8 +67,38 @@ namespace MagicBookshelf
             shelf.Books.Add(bookTwo);
 
             Shelves.Add(shelf);
+            Shelves.Add(shelf1);
             ActiveShelf = shelf;
 
         }
+
+        //viewmodel Code for adding and removing books
+
+        public void AddBook(Book book)
+        {
+            if(ActiveShelf != null)
+            {
+                ActiveShelf.Books.Add(book);
+            }
+            return;
+        }
+
+        public bool RemoveBook(Book book)
+        {
+            bool result;
+            if(ActiveShelf == null)
+            {
+                result = false;
+            }
+            else
+            {
+                result = ActiveShelf.Books.Remove(book);
+            }
+            return result;
+        }
+
+
+
+
     }
 }
