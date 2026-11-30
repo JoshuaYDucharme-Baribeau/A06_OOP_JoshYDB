@@ -43,6 +43,13 @@
                     VerticalContentAlignment="Center" HorizontalContentAlignment="Center"
                     Click="RemoveBook_DelBtn"></Button>
         </DataTemplate>
+
+        <!--Datatemplate for the remove button column-->
+        <DataTemplate x:Key="EditColumnTemplate">
+            <Button Content="Edit"
+                    VerticalContentAlignment="Center" HorizontalContentAlignment="Center"
+                    Click="EditBook_EditBtn"></Button>
+        </DataTemplate>
         
         <!--Datatemplate for Authors column-->
         <DataTemplate x:Key="AuthorsColumnTemplate">
@@ -58,22 +65,17 @@
     
     <DockPanel>
         <Menu DockPanel.Dock="Top" Height="20" MinHeight="20">
-            <!--
-            <MenuItem Header="_File">
-                <MenuItem Header="A" Click=""></MenuItem>
-                <MenuItem Header="B" Click=""></MenuItem>
-                <MenuItem Header="C" Click=""></MenuItem>
-                <MenuItem Header="D" Click=""></MenuItem>
-                <MenuItem Header="E_xit" Click=""></MenuItem>
-            </MenuItem>
-            <MenuItem Header="_View">
-                <MenuItem Name="element_mnu_wrap" Header="_Wrap Text [Off]" Click="mnu_WrapText" IsCheckable="True" IsChecked="False"></MenuItem>
-            </MenuItem>
 
-            <MenuItem Header="_Help">
-                <MenuItem Header="_About" Click="mnu_about"></MenuItem>
+            <MenuItem Header="_File">
+                <MenuItem Header="E_xit" Command="ApplicationCommands.Close"></MenuItem>
             </MenuItem>
-            -->
+            <MenuItem Header="_Edit">
+                <MenuItem Header="_Add Book" Click="BookShelf_AddBookBtn"></MenuItem>
+            </MenuItem>
+            
+            <MenuItem Header="_Help">
+                <MenuItem Header="_About" ></MenuItem>
+            </MenuItem>
         </Menu>
         
         <Border BorderBrush="Black" BorderThickness="1" Margin="0" Padding="1" MinWidth="200" MaxWidth="350" HorizontalAlignment="Left" DockPanel.Dock="Left">
@@ -144,6 +146,12 @@
 
 
                     <GridViewColumn CellTemplate="{StaticResource RmvColumnTemplate}"
+                                    Width="50"       
+                                    >
+                        <GridViewColumnHeader IsHitTestVisible="False"></GridViewColumnHeader>
+                    </GridViewColumn>
+                    
+                    <GridViewColumn CellTemplate="{StaticResource EditColumnTemplate}"
                                     Width="50"       
                                     >
                         <GridViewColumnHeader IsHitTestVisible="False"></GridViewColumnHeader>

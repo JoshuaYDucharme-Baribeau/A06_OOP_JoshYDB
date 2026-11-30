@@ -44,7 +44,7 @@ namespace MagicBookshelf
         // did not need/want to use a custom binding for this
         private void BookshelfListView_SizeChanged(object sender, SizeChangedEventArgs e)
         {
-            const double fixedColumnWidth = 50 + 100 + 275 + 240;
+            const double fixedColumnWidth = 55 + 55 + 100 + 275 + 240;
             //return the largerr between (0) and ((actual width) less (the length of the fixed columns) less the verticalscrollbar's width
             descriptionColumn.Width = Math.Max(0, bookshelfListView.ActualWidth - fixedColumnWidth - SystemParameters.VerticalScrollBarWidth);
         }
@@ -109,6 +109,31 @@ namespace MagicBookshelf
 
         }
 
+        private void EditBook_EditBtn(object sender, RoutedEventArgs e)
+        {
+            //verify that the sender is a button, the button's data context is a book and the mainwindow's datacontext is the mainViewModel
+            // if one of these isn't true, we won't have the info needed to update the right book from the right shelf
+            if (sender is Button button && button.DataContext is Book book && DataContext is MainViewModel mainViewModel)
+            {
+                //create the edit window with the book as the context and this object as the owner of the window
+                BookEditWindow editBookWindow = new(book)
+                {
+                    Owner = this
+                };
 
+
+                //actually open the window to add a book
+                bool? result = editBookWindow.ShowDialog();
+
+                //if the editedbook property is a book and the user confirmed, create aNewBook as an object
+                if (result == true && editBookWindow.EditedBook is Book anUpdatedBook)
+                {
+                    //and finally add the book finally 
+                    mainViewModel.UpdateBook(book, anUpdatedBook);
+                }
+            }
+
+            return;
+        }
     }
 }

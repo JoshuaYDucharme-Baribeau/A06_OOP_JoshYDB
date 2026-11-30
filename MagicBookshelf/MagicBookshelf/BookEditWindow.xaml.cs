@@ -30,12 +30,12 @@ namespace MagicBookshelf
         }
 
 
-        public BookEditWindow()
+        public BookEditWindow(Book? bookToEdit = null)
         {
             InitializeComponent();
 
             //create a new BookEditViewModel
-            bookEditViewModel = new BookEditViewModel();
+            bookEditViewModel = new BookEditViewModel(bookToEdit);
             //set the data context to the new model
             DataContext = bookEditViewModel;
         }

@@ -192,7 +192,40 @@ namespace MagicBookshelf
             return result;
         }
 
+        public bool UpdateBook(Book originalBook, Book updatedBook)
+        {
+            bool result = true;
+            if(ActiveShelf is null)
+            {
+                result = false;
+            }
+            else
+            {
+                //get the list index of the original book
+                int bookIndex = ActiveShelf.Books.IndexOf(originalBook);
 
+                //safety check to see if the index returned -1
+                if(bookIndex < -1)
+                {
+                    result = false;
+                }
+                else
+                {
+                    //use the index to change update the original book
+                    //  bonus! since it's an observable collection, this automatically refreshes the ListView in xaml
+                    ActiveShelf.Books[bookIndex] = updatedBook;
+
+                    //save the shelf (only afterr checking for a VALID PATH
+                    if(!string.IsNullOrWhiteSpace(ActiveShelf.FilePath))
+                    {
+                        shelfBuilder.SaveShelf(ActiveShelf.FilePath, ActiveShelf);
+                    }
+
+                }
+            }
+
+            return result;
+        }
 
 
     }
