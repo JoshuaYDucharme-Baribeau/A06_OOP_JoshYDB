@@ -29,10 +29,11 @@ namespace MagicBookshelf
         }
 
 
-        //make readable but not settable publicly
+        //The setter allows System.Text.Json to restore the collection when loading.
         public ObservableCollection<Book> Books
         {
             get { return _books; }
+            set { _books = value ?? []; }
         }
     }
 }

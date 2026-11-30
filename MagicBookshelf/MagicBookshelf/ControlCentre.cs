@@ -68,6 +68,7 @@ namespace MagicBookshelf
 
 
             //get the .exe directory (https://stackoverflow.com/questions/1356427/file-exists-in-wpf)
+            // code changed to now retrieve a less volatile directory
             string directoryPath = System.IO.Path.GetDirectoryName(Assembly.GetEntryAssembly().Location);
             string configPath = System.IO.Path.Combine(directoryPath, "magicbookshelf.mbc");
 

@@ -28,6 +28,7 @@ namespace MagicBookshelf
         public ObservableCollection<string> ShelfPaths
         {
             get { return _shelfPaths; }
+            set { _shelfPaths = value; }
         }
 
         //constructor for no paramaters

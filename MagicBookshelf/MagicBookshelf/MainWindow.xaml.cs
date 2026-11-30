@@ -44,7 +44,7 @@ namespace MagicBookshelf
         // did not need/want to use a custom binding for this
         private void BookshelfListView_SizeChanged(object sender, SizeChangedEventArgs e)
         {
-            const double fixedColumnWidth = 100 + 275 + 240;
+            const double fixedColumnWidth = 50 + 100 + 275 + 240;
             //return the largerr between (0) and ((actual width) less (the length of the fixed columns) less the verticalscrollbar's width
             descriptionColumn.Width = Math.Max(0, bookshelfListView.ActualWidth - fixedColumnWidth - SystemParameters.VerticalScrollBarWidth);
         }

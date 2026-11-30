@@ -11,7 +11,11 @@ namespace MagicBookshelf
     //the viewmodel for specifically the MainWindow
     class MainViewModel
     {
+        //make variables/references for helper viewmodel classes
         private readonly ShelfBuilder shelfBuilder;
+        private readonly ConfigBuilder configBuilder;
+        private readonly Configurator configurator;
+
 
         public ObservableCollection<Shelf> _shelves = [];
 
@@ -37,54 +41,115 @@ namespace MagicBookshelf
 
             //instantiate a shelfBuider object
             shelfBuilder = new ShelfBuilder();
+            configBuilder = new ConfigBuilder();
+
+            //get the application directory as a default shelf path and add a new folder
+            string shelfDirectory = GetDataDirectory();
+            Directory.CreateDirectory(shelfDirectory);
+
+            string configPath = Path.Combine(shelfDirectory, "magicbookshelf.json");
+
+            //try to load configuration data from any existing config file
+            configurator = configBuilder.LoadConfig(configPath);
+
+            //check shelf count to see if a shelf needs to be made by default
+            if(configurator.ShelfPaths.Count == 0)
+            {
+                CreateDefaultShelf(shelfDirectory);
+            }
+            else
+            {
+
+                LoadConfiguredShelves();
+            }
+
+            //update the active shelf to the first one loaded.
+            ActiveShelf = Shelves.FirstOrDefault();
+        }
 
 
-            //get the application directory as a default shelf path
-            string directoryPath = System.IO.Path.GetDirectoryName(Assembly.GetEntryAssembly().Location);
+        //helper functions for loading configured shelves and creating a default shelf
+
+        //get the directory path of appdata to ensure the config and shelf files can be found
+        private static string GetDataDirectory()
+        {
+            string dataDirectory = Path.Combine(
+                Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+                "MagicBookShelf"
+                );
+            return dataDirectory;
+        }
 
 
-            //creating an initial default shelf and books for developping and testing
-            Shelf shelf = new Shelf
+        //load existing shelves from a file into the model
+        private void LoadConfiguredShelves()
+        {
+            foreach(string shelfPath in configurator.ShelfPaths)
+            {
+                //skip if the file doesn't exist
+                if(!File.Exists(shelfPath))
+                {
+                    continue;
+                }
+
+                //create the shelf by parsing its data
+                Shelf shelf = shelfBuilder.LoadShelf(shelfPath);
+                //add to the collection
+                Shelves.Add(shelf);
+            }
+        }
+
+        //Create a default shelf if no paths are found in the config file
+        private void CreateDefaultShelf(string shelfDirectory)
+        {
+            //create a default shelf
+            Shelf defaultShelf = new()
             {
                 Name = "Default Shelf",
-                FilePath = Path.Combine(directoryPath, "default-shelf.json")
-            };
-            Shelf shelf1 = new Shelf
-            {
-                Name = "Second Shelf",
-                FilePath = Path.Combine(directoryPath, "second-shelf.json")
+                FilePath = Path.Combine(shelfDirectory, "default-shelf.json")
             };
 
-            Book bookOne = new Book
+            //add it to the directory
+            Shelves.Add(defaultShelf);
+
+            //add the default shelf's path to the configurator
+            configurator.ShelfPaths.Add(defaultShelf.FilePath);
+
+
+            //insert default sample books here if desired
+            Book frankenstein = new Book
             {
                 ISBN = "9780141439471",
                 Title = "Frankenstein",
                 Description = "The Dr's name is Frankenstein"
             };
-            bookOne.Authors.Add("Mary Shelley");
-            shelf.Books.Add(bookOne);
+            frankenstein.Authors.Add("Mary Shelley");
+            defaultShelf.Books.Add(frankenstein);
 
-               Book bookTwo = new Book
+            Book odyssey = new Book
             {
                 ISBN = "9780143139379",
                 Title = "The Odyssey",
                 Description = "Sing to me of the man, Muse, the man of twists and turns driven time and again off course," +
-                " once he had plundered the hallowed heights of Troy. Many cities of men he saw and learned their" +
-                " minds, many pains he suffered, heartsick on the open sea,fighting to save his life and bring his" +
-                " comrades home.But he could not save them from disaster, hard as he strove – the recklessness of" +
-                " their own ways destroyed them all, the blind fools, they devoured the cattle of the Sun and the" +
-                " Sungod blotted out the day of their return. . . ."
+             " once he had plundered the hallowed heights of Troy. Many cities of men he saw and learned their" +
+             " minds, many pains he suffered, heartsick on the open sea,fighting to save his life and bring his" +
+             " comrades home.But he could not save them from disaster, hard as he strove – the recklessness of" +
+             " their own ways destroyed them all, the blind fools, they devoured the cattle of the Sun and the" +
+             " Sungod blotted out the day of their return. . . ."
             };
-            bookTwo.Authors.Add("Homer");
-            bookTwo.Authors.Add("Robert Faggles");
-            bookTwo.Authors.Add("Benard Knox");
-            shelf.Books.Add(bookTwo);
+            odyssey.Authors.Add("Homer");
+            odyssey.Authors.Add("Robert Faggles");
+            odyssey.Authors.Add("Benard Knox");
+            defaultShelf.Books.Add(odyssey);
 
-            Shelves.Add(shelf);
-            Shelves.Add(shelf1);
-            ActiveShelf = shelf;
+            //save the default shelf to create its json
+            shelfBuilder.SaveShelf(defaultShelf.FilePath, defaultShelf);
+
+            //save the configuration file
+            configBuilder.SaveConfig(configurator.ConfigurationPath, configurator);
 
         }
+
 
         //viewmodel Code for adding and removing books
 

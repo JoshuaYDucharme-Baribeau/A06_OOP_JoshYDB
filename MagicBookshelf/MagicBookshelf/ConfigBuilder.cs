@@ -19,57 +19,57 @@ namespace MagicBookshelf
 
         public Configurator LoadConfig(string path)
         {
-            Configurator? aConfigurator;
+            
 
+            //check if config file exists
             if (!File.Exists(path))
             {
-                //make a configurator if the one at the specified path doesn't exist
-                aConfigurator = new Configurator();
-                aConfigurator.ConfigurationPath = path;
-            }
-            else
-            {
-
-                try
+                //if one doesn't exist, make one at the default path
+                //and return it
+                return new Configurator
                 {
-                    //open the file stream
-                    FileStream fs = File.OpenRead(path);
-
-                    aConfigurator = JsonSerializer.Deserialize<Configurator>(fs, configSerializerOptions);
-
-                    aConfigurator.ConfigurationPath = path;
-
-                    fs.Close();
-
-                }
-                catch
-                {
-                    throw;
-                }
+                    ConfigurationPath = path
+                };
             }
 
+            //open the file stream
+            FileStream fs = File.OpenRead(path);
 
+
+            //attempt to parse a config file, create a new one if it doesn't work
+            Configurator aConfigurator = JsonSerializer.Deserialize<Configurator>(
+                fs, configSerializerOptions)
+                ?? new Configurator();
+
+            //make sure the path is set correctly in case a new one was crreated
+            aConfigurator.ConfigurationPath = path;
+
+            fs.Close();
+            
             return aConfigurator;
         }
 
         public void SaveConfig(string path, Configurator aConfigurator)
         {
-            
 
-            try
+            //get the directory
+            string? directory = Path.GetDirectoryName(path);
+
+            //if there is a directory at the specified path
+            if(directory is not null)
             {
-                //open the file stream
-                FileStream fs = File.Create(path);
+                //make the directory
+                Directory.CreateDirectory(directory);
+            }
+
+
+            //open the file stream
+            FileStream fs = File.Create(path);
                 
-                JsonSerializer.Serialize<Configurator>(fs, aConfigurator, configSerializerOptions);
+            JsonSerializer.Serialize<Configurator>(fs, aConfigurator, configSerializerOptions);
 
-                fs.Close();
+            fs.Close();
 
-            }
-            catch
-            {
-                throw;
-            }
 
 
             return;

@@ -35,6 +35,7 @@ namespace MagicBookshelf
         public ObservableCollection<string> Authors
         {
             get { return _authors; }
+            set { _authors = value ?? []; }
         }
 
         //this property returns a string version of the collection of authors
