@@ -23,6 +23,11 @@ namespace MagicBookshelf
         {
             InitializeComponent();
         }
+
+        private void btn_close_about(object sender, RoutedEventArgs e)
+        {
+            this.Close();
+        }
     }
 
 

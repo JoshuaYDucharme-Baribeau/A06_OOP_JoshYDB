@@ -135,5 +135,16 @@ namespace MagicBookshelf
 
             return;
         }
+
+        private void Exit_Executed(object sender, ExecutedRoutedEventArgs e)
+        {
+            Close();
+        }
+
+        private void mnu_about(object sender, RoutedEventArgs e)
+        {
+            AboutWindow abt_window = new AboutWindow();
+            abt_window.ShowDialog();
+        }
     }
 }
